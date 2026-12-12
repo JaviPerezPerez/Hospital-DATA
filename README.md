@@ -22,29 +22,24 @@ npm run build    # tsc + vite build → dist/
 npm run preview
 ```
 
-## Despliegue en Cloudflare Pages
-
-Desde el panel de Cloudflare Pages (conectando el repositorio):
-
-| Ajuste | Valor |
-| --- | --- |
-| Framework preset | None / Vite |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-
-O con Wrangler desde la terminal:
+## Despliegue en Cloudflare Workers (Static Assets)
 
 ```bash
-npx wrangler pages deploy dist --project-name hospitaldata
+npm run build
+npx wrangler deploy
 ```
 
-`wrangler.toml` ya define `pages_build_output_dir = "./dist"`. `public/_headers` sirve el `.wasm` con `Content-Type: application/wasm` y caché inmutable para `/assets/*`. Todas las rutas son relativas (`base: './'`), así que funciona igual en `*.pages.dev` o en un dominio propio.
+O en un paso: `npm run deploy`. El Worker se llama `hospital-data` y sirve `./dist` como assets estáticos, con `not_found_handling = "single-page-application"` (cualquier ruta desconocida devuelve `index.html`).
+
+Si se conecta el repositorio desde el panel (Workers Builds): build command `npm run build`, deploy command `npx wrangler deploy`.
+
+`public/_headers` sirve el `.wasm` con `Content-Type: application/wasm` y caché inmutable para `/assets/*`. Todas las rutas son relativas (`base: './'`), así que funciona igual en `*.workers.dev` o en un dominio propio.
 
 ## Estructura
 
 ```
 capturas/            capturas de referencia del mockup + favicon original
-public/              favicons optimizados, manifest, _headers
+public/              favicons optimizados, manifest, _headers, _redirects
 scripts/             generador del seed SQL
 src/db/              seed.sql · database.ts (sql.js + IndexedDB) · queries.ts
 src/store/           DataContext (estado reactivo, toasts, acciones)

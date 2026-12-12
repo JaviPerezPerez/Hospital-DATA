@@ -39,7 +39,7 @@ Si se conecta el repositorio desde el panel (Workers Builds): build command `npm
 
 ```
 capturas/            capturas de referencia del mockup + favicon original
-public/              favicons optimizados, manifest, _headers, _redirects
+public/              favicons optimizados, manifest, _headers
 scripts/             generador del seed SQL
 src/db/              seed.sql · database.ts (sql.js + IndexedDB) · queries.ts
 src/store/           DataContext (estado reactivo, toasts, acciones)

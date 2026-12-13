@@ -22,5 +22,5 @@ desktop.ini
 !.vscode/extensions.json
 .idea/
 
-# Ajustes locales de Claude Code
-.claude/settings.local.json
+# Claude Code
+.claude/
